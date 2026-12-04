@@ -1,0 +1,16 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: selenium-tests
+spec:
+  template:
+    spec:
+      containers:
+        - name: selenium-tests
+          image: selenium-lab:latest
+          imagePullPolicy: Never
+          env:
+            - name: HEADLESS
+              value: "true"
+      restartPolicy: Never
+  backoffLimit: 1

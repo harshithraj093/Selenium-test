@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: selenium-lab
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: selenium-lab
+  template:
+    metadata:
+      labels:
+        app: selenium-lab
+    spec:
+      containers:
+        - name: selenium-lab
+          image: selenium-lab:latest
+          imagePullPolicy: Never
+          env:
+            - name: HEADLESS
+              value: "true"

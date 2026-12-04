@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 400px;
+      margin: 80px auto;
+      padding: 0 20px;
+    }
+    h1 { font-size: 1.4rem; margin-bottom: 24px; }
+    label { display: block; margin-bottom: 4px; font-size: 0.9rem; }
+    input {
+      width: 100%;
+      padding: 8px;
+      margin-bottom: 16px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      box-sizing: border-box;
+      font-size: 1rem;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      background: #2563eb;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    button:hover { background: #1d4ed8; }
+    #result {
+      margin-top: 20px;
+      padding: 10px;
+      border-radius: 4px;
+      font-size: 0.95rem;
+      display: none;
+    }
+    #result.success { background: #dcfce7; color: #166534; }
+    #result.error   { background: #fee2e2; color: #991b1b; }
+  </style>
+</head>
+<body>
+
+  <h1>Login</h1>
+
+  <!-- FIND: the robot locates these by their id -->
+  <label for="username">Username</label>
+  <input id="username" type="text" placeholder="Enter username" />
+
+  <label for="password">Password</label>
+  <input id="password" type="password" placeholder="Enter password" />
+
+  <!-- ACT: the robot clicks this -->
+  <button id="login">Login</button>
+
+  <!-- CHECK: the robot reads this -->
+  <div id="result"></div>
+
+  <script>
+    document.getElementById('login').addEventListener('click', function () {
+      var username = document.getElementById('username').value;
+      var password = document.getElementById('password').value;
+      var result   = document.getElementById('result');
+
+      result.style.display = 'block';
+
+      if (username === 'student' && password === 'Password123') {
+        result.textContent  = 'Welcome, student!';
+        result.className    = 'success';
+      } else if (username === '') {
+        result.textContent  = 'Your username is invalid!';
+        result.className    = 'error';
+      } else if (password === '') {
+        result.textContent  = 'Your password is invalid!';
+        result.className    = 'error';
+      } else {
+        result.textContent  = 'Invalid credentials.';
+        result.className    = 'error';
+      }
+    });
+  </script>
+
+</body>
+</html>
